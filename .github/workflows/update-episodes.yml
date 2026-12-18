@@ -1,0 +1,27 @@
+name: Update episodes
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays 9:17 UTC (about 2:17 a.m. Mountain)
+  workflow_dispatch:        # "Run workflow" button for an update right away
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add new episodes from the podcast feed
+        run: python3 scripts/update_episodes.py
+      - name: Commit and push if anything changed
+        run: |
+          if git diff --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Add new podcast episodes from feed"
+          git push

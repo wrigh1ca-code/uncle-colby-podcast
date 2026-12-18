@@ -15,7 +15,13 @@ The official website for the podcast *Awesome Books About God and Jesus with Unc
 
 It's a plain static site with no build step. Open `index.html` in a browser, or serve the folder with any static host (for example, GitHub Pages).
 
-## Adding a new episode
+## New episodes are added automatically
+
+A GitHub Action (`.github/workflows/update-episodes.yml`) runs every Monday. It reads the podcast's RSS feed and Apple Podcasts, adds any new episode to the top of the list in `index.html`, and fills in Apple links that weren't ready yet. To update right away, open the **Actions** tab, choose **Update episodes**, and click **Run workflow**.
+
+New episodes go up without a Julian quote or guest name. Add those by hand in the episode's line (see below).
+
+## Adding or editing an episode by hand
 
 In `index.html`, find the `RAW` episode list in the script near the bottom. Add one line per episode in this format:
 

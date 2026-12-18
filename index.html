@@ -220,7 +220,8 @@ footer p{margin:0;opacity:.85}
 {
 /* Episode data. Format: episode | chapter | title | date | Apple id | Spotify slug | guest | quote
    Quotes are from Uncle Colby's translation. Prefix with 'N::' when the quote comes from a different chapter than the episode. */
-const RAW=`45|45|Finding Peace When Our Experiences and Views Don't Fully Align with Holy Church|2026-11-15|1000802120706|Ep--45---Chapter-45-Finding-Peace-When-Our-Experiences-and-Views-Dont-Fully-Align-with-Holy-Church-e3se9se|Mark Ellison|God judges us by seeing through our outer layers and affixing His gaze upon our true essence.
+const RAW=`B|·|Merry Christmas!|2026-12-18||--Bonus-Episode---Merry-Christmas-e3uht76||
+45|45|Finding Peace When Our Experiences and Views Don't Fully Align with Holy Church|2026-11-15|1000802120706|Ep--45---Chapter-45-Finding-Peace-When-Our-Experiences-and-Views-Dont-Fully-Align-with-Holy-Church-e3se9se|Mark Ellison|God judges us by seeing through our outer layers and affixing His gaze upon our true essence.
 44|44|You Were Loved Into Existence|2026-09-20|1000790822093|Ep--44---Chapter-44-You-Were-Loved-Into-Existence-e3p4tfo||Where truth and wisdom are, truly there is love.
 B|·|Deepening and Expanding Our Prayer Practices|2026-08-19|1000784200011|--Bonus-Episode---Deepening-and-Expanding-Our-Prayer-Practices-e3nja6r||41::Prayer is the fresh, gracious, abiding union of our will to God’s will.
 43|43|Every Step is a Prayer|2026-07-06|1000775679401|Ep--43---Chapter-43-Every-Step-is-a-Prayer-e3lnlq7|Jeffrey Benson|Whenever our needs drive us to pray, our good Lord follows us into prayer, strengthening our desire.
@@ -297,7 +298,7 @@ const render=()=>{
   <div><h3>${esc(e.t)}</h3>
    <div class="meta">${fmt.format(new Date(e.d))}${e.g?' · with '+esc(e.g):''}</div>
    ${e.q?`<blockquote>“${esc(e.q)}”<cite>Julian${e.qc?(e.qc.includes('&')?', chapters ':', chapter ')+esc(e.qc):''} · Uncle Colby’s translation</cite></blockquote>`:''}</div>
-  <div class="go"><a href="${AP+esc(e.a)}" aria-label="Listen on Apple Podcasts: ${esc(e.t)}">${appleIco}Apple</a><a href="${SP+esc(e.s)}" aria-label="Listen on Spotify: ${esc(e.t)}">${spIco}Spotify</a></div>
+  <div class="go">${e.a?`<a href="${AP+esc(e.a)}" aria-label="Listen on Apple Podcasts: ${esc(e.t)}">${appleIco}Apple</a>`:''}<a href="${SP+esc(e.s)}" aria-label="Listen on Spotify: ${esc(e.t)}">${spIco}Spotify</a></div>
  </li>`).join(''):'<li class="empty">No episodes match that search.</li>';
  for(const li of list.querySelectorAll('.reveal'))io?io.observe(li):li.classList.add('in');
 };
